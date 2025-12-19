@@ -1,0 +1,74 @@
+.calendar-container {
+  padding: 20px;
+  height: calc(100vh - 100px);
+}
+
+.calendar-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  padding: 15px;
+  background: #f8f9fa;
+  border-radius: 8px;
+  flex-wrap: wrap;
+  gap: 15px;
+
+  .controls-left {
+    flex: 1;
+    min-width: 250px;
+  }
+
+  .controls-center {
+    flex: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+
+    .view-buttons {
+      display: flex;
+      gap: 10px;
+
+      button {
+        min-width: 80px;
+      }
+    }
+
+    .navigation {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+
+      .current-date {
+        font-weight: bold;
+        font-size: 16px;
+        min-width: 120px;
+        text-align: center;
+      }
+    }
+  }
+
+  .controls-right {
+    flex: 1;
+    display: flex;
+    justify-content: flex-end;
+    min-width: 200px;
+  }
+}
+
+::ng-deep {
+  .cal-event {
+    border-radius: 4px;
+    cursor: pointer;
+    transition: transform 0.2s;
+
+    &:hover {
+      transform: scale(1.02);
+    }
+  }
+
+  .cal-week-view .cal-hour-odd {
+    background-color: #f9f9f9;
+  }
+}

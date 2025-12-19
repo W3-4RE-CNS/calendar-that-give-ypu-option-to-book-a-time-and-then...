@@ -1,0 +1,51 @@
+.list-container {
+  max-width: 1000px;
+  margin: 20px auto;
+  padding: 20px;
+}
+
+.booking-card {
+  margin-bottom: 20px;
+  
+  .spacer {
+    flex: 1 1 auto;
+  }
+}
+
+.booking-info {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-top: 15px;
+  
+  .info-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #666;
+    
+    mat-icon {
+      font-size: 18px;
+      height: 18px;
+      width: 18px;
+    }
+  }
+}
+
+.empty-state {
+  text-align: center;
+  padding: 60px 20px;
+  
+  mat-icon {
+    font-size: 60px;
+    height: 60px;
+    width: 60px;
+    color: #ccc;
+    margin-bottom: 20px;
+  }
+  
+  p {
+    color: #666;
+    margin-bottom: 30px;
+  }
+}

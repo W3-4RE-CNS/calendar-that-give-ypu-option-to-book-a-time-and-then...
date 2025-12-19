@@ -1,0 +1,166 @@
+{
+  "resources": [
+    {
+      "id": "1",
+      "name": "Переговорная А",
+      "type": "meeting_room",
+      "description": "Большая переговорная с проектором",
+      "capacity": 12,
+      "location": "3 этаж, комната 301",
+      "isActive": true,
+      "features": [
+        "проектор",
+        "кондиционер",
+        "флипчарт"
+      ]
+    },
+    {
+      "id": "2",
+      "name": "Переговорная Б",
+      "type": "meeting_room",
+      "description": "Малая переговорная",
+      "capacity": 6,
+      "location": "3 этаж, комната 302",
+      "isActive": true,
+      "features": [
+        "телевизор",
+        "кондиционер"
+      ]
+    }
+  ],
+  "bookings": [
+    {
+      "id": "d77f",
+      "resourceId": "2",
+      "title": "k",
+      "description": "",
+      "userName": "Тестовый Пользователь",
+      "start": "2025-12-22T13:22:00.000Z",
+      "end": "2025-12-22T13:25:00.000Z",
+      "status": "confirmed",
+      "userId": "1",
+      "createdAt": "2025-12-18T13:27:36.144Z"
+    },
+    {
+      "id": "f95a",
+      "resourceId": "1",
+      "title": "kzzk",
+      "description": "",
+      "userName": "Тестовый Пользователь",
+      "start": "2025-12-23T09:06:00.000Z",
+      "end": "2025-12-23T09:45:00.000Z",
+      "status": "confirmed",
+      "userId": "1",
+      "createdAt": "2025-12-18T13:28:32.013Z"
+    },
+    {
+      "id": "299b",
+      "resourceId": "1",
+      "title": "kaka",
+      "description": "",
+      "userName": "Тестовый Пользователь",
+      "start": "2025-12-19T03:10:00.000Z",
+      "end": "2025-12-19T03:45:00.000Z",
+      "status": "confirmed",
+      "userId": "1",
+      "createdAt": "2025-12-18T13:29:43.530Z"
+    },
+    {
+      "id": "122d",
+      "resourceId": "2",
+      "title": "koko",
+      "description": "",
+      "userName": "Тестовый Пользователь",
+      "start": "2025-12-19T09:06:00.000Z",
+      "end": "2025-12-19T09:50:00.000Z",
+      "status": "confirmed",
+      "userId": "1",
+      "createdAt": "2025-12-18T13:50:49.987Z"
+    },
+    {
+      "id": "2f0e",
+      "resourceId": "1",
+      "title": "здорово",
+      "description": "",
+      "userName": "Тестовый Пользователь",
+      "start": "2025-12-21T05:00:00.000Z",
+      "end": "2025-12-21T05:01:00.000Z",
+      "status": "confirmed",
+      "userId": "1",
+      "createdAt": "2025-12-18T14:20:50.404Z"
+    },
+    {
+      "id": "845a",
+      "resourceId": "2",
+      "title": "бро",
+      "description": "",
+      "userName": "Тестовый Пользователь",
+      "start": "2025-12-18T06:01:00.000Z",
+      "end": "2025-12-18T06:05:00.000Z",
+      "status": "confirmed",
+      "userId": "1",
+      "createdAt": "2025-12-18T14:22:15.222Z"
+    },
+    {
+      "id": "47ee",
+      "resourceId": "2",
+      "title": "л",
+      "description": "",
+      "userName": "Тестовый Пользователь",
+      "start": "2025-12-19T02:00:00.000Z",
+      "end": "2025-12-19T02:01:00.000Z",
+      "status": "confirmed",
+      "userId": "1",
+      "createdAt": "2025-12-19T02:01:36.391Z"
+    },
+    {
+      "id": "3f9f",
+      "resourceId": "2",
+      "title": "здорово",
+      "description": "",
+      "userName": "Тестовый Пользователь",
+      "start": "2025-12-20T07:41:00.000Z",
+      "end": "2025-12-20T07:45:00.000Z",
+      "status": "confirmed",
+      "userId": "1",
+      "createdAt": "2025-12-19T02:20:39.672Z"
+    },
+    {
+      "id": "f4c2",
+      "resourceId": "1",
+      "title": "работает ??",
+      "description": "",
+      "userName": "Тестовый Пользователь",
+      "start": "2025-12-20T11:01:00.000Z",
+      "end": "2025-12-20T11:20:00.000Z",
+      "status": "confirmed",
+      "userId": "1",
+      "createdAt": "2025-12-19T02:38:10.525Z"
+    },
+    {
+      "id": "1294",
+      "resourceId": "1",
+      "title": "точно работает ",
+      "description": "тут мы встретимся и все пожмем руки друг другу так как оно как то заработало ",
+      "userName": "создатель этого ",
+      "start": "2025-12-21T01:00:00.000Z",
+      "end": "2025-12-21T02:00:00.000Z",
+      "status": "confirmed",
+      "userId": "1",
+      "createdAt": "2025-12-19T03:03:40.801Z"
+    },
+    {
+      "id": "0587",
+      "resourceId": "1",
+      "title": "упс ",
+      "description": "в прошлый раз я потерля что то ",
+      "userName": "создаетль",
+      "start": "2025-12-23T02:00:00.000Z",
+      "end": "2025-12-23T03:00:00.000Z",
+      "status": "confirmed",
+      "userId": "1",
+      "createdAt": "2025-12-19T03:08:51.266Z"
+    }
+  ],
+  "users": []
+}

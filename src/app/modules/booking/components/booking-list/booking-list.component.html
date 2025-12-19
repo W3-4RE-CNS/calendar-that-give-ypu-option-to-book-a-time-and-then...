@@ -1,0 +1,57 @@
+<div class="list-container">
+  <h2>Мои бронирования</h2>
+  
+  @for (booking of bookings; track booking.id) {
+    <mat-card class="booking-card">
+      <mat-card-header>
+        <mat-card-title>{{ booking.title }}</mat-card-title>
+        <mat-card-subtitle>
+          {{ booking.resource?.name || 'Ресурс не найден' }}
+        </mat-card-subtitle>
+        <span class="spacer"></span>
+        <mat-chip [color]="getStatusColor(booking.status)" selected>
+          {{ booking.status }}
+        </mat-chip>
+      </mat-card-header>
+      
+      <mat-card-content>
+        <p>{{ booking.description }}</p>
+        <div class="booking-info">
+          <div class="info-item">
+            <mat-icon>person</mat-icon>
+            <span>{{ booking.userName }}</span>
+          </div>
+          <div class="info-item">
+            <mat-icon>schedule</mat-icon>
+            <span>{{ booking.start | date:'dd.MM.yyyy HH:mm' }} - {{ booking.end | date:'HH:mm' }}</span>
+          </div>
+          <div class="info-item">
+            <mat-icon>place</mat-icon>
+            <span>{{ booking.resource?.location || 'Не указано' }}</span>
+          </div>
+        </div>
+      </mat-card-content>
+      
+      <mat-card-actions align="end">
+        <button mat-button color="primary" [routerLink]="['/booking/edit', booking.id]">
+          <mat-icon>edit</mat-icon>
+          Редактировать
+        </button>
+        <button mat-button color="warn" (click)="deleteBooking(booking.id)">
+          <mat-icon>delete</mat-icon>
+          Удалить
+        </button>
+      </mat-card-actions>
+    </mat-card>
+  }
+  
+  @if (bookings.length === 0) {
+    <div class="empty-state">
+      <mat-icon>event_busy</mat-icon>
+      <p>У вас пока нет бронирований</p>
+      <button mat-raised-button color="primary" routerLink="/booking/new">
+        Создать бронирование
+      </button>
+    </div>
+  }
+</div>

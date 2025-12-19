@@ -1,0 +1,40 @@
+mat-toolbar {
+  display: flex;
+  justify-content: space-between;
+  padding: 0 20px;
+}
+
+.logo {
+  font-size: 20px;
+  font-weight: bold;
+  margin-right: 40px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 10px;
+  
+  a.active {
+    background-color: rgba(255, 255, 255, 0.2);
+  }
+}
+
+.spacer {
+  flex: 1 1 auto;
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  
+  span {
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 768px) {
+  .nav-links {
+    display: none;
+  }
+}

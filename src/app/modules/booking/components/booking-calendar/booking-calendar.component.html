@@ -1,0 +1,70 @@
+<div class="calendar-container">
+  <div class="calendar-controls">
+    <div class="controls-left">
+      <mat-form-field appearance="outline">
+        <mat-label>Ресурс</mat-label>
+        <mat-select [(ngModel)]="selectedResourceId" (ngModelChange)="onResourceChange()">
+          <mat-option [value]="undefined">Все ресурсы</mat-option>
+          @for (resource of resources; track resource.id) {
+            <mat-option [value]="resource.id">
+              {{ resource.name }} ({{ resource.type }})
+            </mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+    </div>
+    
+    <div class="controls-center">
+      <div class="view-buttons">
+        <button mat-raised-button [color]="view === CalendarView.Day ? 'primary' : 'basic'" 
+                (click)="setView(CalendarView.Day)">
+          День
+        </button>
+        <button mat-raised-button [color]="view === CalendarView.Week ? 'primary' : 'basic'" 
+                (click)="setView(CalendarView.Week)">
+          Неделя
+        </button>
+      </div>
+      
+      <div class="navigation">
+        <button mat-icon-button (click)="previousDay()">
+          <mat-icon>chevron_left</mat-icon>
+        </button>
+        <button mat-button (click)="today()">Сегодня</button>
+        <button mat-icon-button (click)="nextDay()">
+          <mat-icon>chevron_right</mat-icon>
+        </button>
+        <span class="current-date">{{ viewDate | date:'dd.MM.yyyy' }}</span>
+      </div>
+    </div>
+    
+    <div class="controls-right">
+      <button mat-raised-button color="primary" routerLink="../new">
+        <mat-icon>add</mat-icon>
+        Новое бронирование
+      </button>
+    </div>
+  </div>
+
+  @switch (view) {
+    @case (CalendarView.Week) {
+      <mwl-calendar-week-view
+        [viewDate]="viewDate"
+        [events]="events"
+        [refresh]="refresh"
+        (eventClicked)="onEventClick($event.event)"
+        (hourSegmentClicked)="onTimeSlotClick($event.date)"
+      >
+      </mwl-calendar-week-view>
+    }
+    @case (CalendarView.Day) {
+      <mwl-calendar-day-view
+        [viewDate]="viewDate"
+        [events]="events"
+        [refresh]="refresh"
+        (eventClicked)="onEventClick($event.event)"
+      >
+      </mwl-calendar-day-view>
+    }
+  }
+</div>

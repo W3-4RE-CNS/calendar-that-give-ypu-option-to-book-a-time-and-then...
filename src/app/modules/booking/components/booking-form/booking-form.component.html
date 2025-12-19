@@ -1,0 +1,185 @@
+<div class="form-container">
+  <mat-card>
+    <mat-card-header>
+      <mat-card-title>
+        {{ isEditMode ? 'Редактирование бронирования' : 'Новое бронирование' }}
+      </mat-card-title>
+    </mat-card-header>
+    
+    <mat-card-content>
+      <form [formGroup]="bookingForm" (ngSubmit)="onSubmit()">
+        
+        <!-- БЛОК ВЫБОРА РЕСУРСА - РАДИОКНОПКИ -->
+        <div class="form-section">
+          <h3>Выберите ресурс *</h3>
+          
+          @if (resources.length === 0) {
+            <div class="no-resources">
+              <mat-icon>error_outline</mat-icon>
+              <p>Нет доступных ресурсов для бронирования</p>
+              <button mat-button type="button" (click)="loadResources()">
+                <mat-icon>refresh</mat-icon>
+                Обновить список
+              </button>
+            </div>
+          }
+          
+          <div class="resources-grid">
+            @for (resource of resources; track resource.id) {
+              <div class="resource-card" 
+                   [class.selected]="bookingForm.get('resourceId')?.value === resource.id"
+                   (click)="selectResource(resource.id)">
+                <div class="resource-radio">
+                  <div class="radio-circle" 
+                       [class.checked]="bookingForm.get('resourceId')?.value === resource.id">
+                  </div>
+                </div>
+                
+                <div class="resource-info">
+                  <h4>{{ resource.name }}</h4>
+                  <p class="resource-type">
+                    <mat-icon>
+                      @switch (resource.type) {
+                        @case ('meeting_room') { meeting_room }
+                        @case ('projector') { videocam }
+                        @case ('laptop') { computer }
+                        @default { devices }
+                      }
+                    </mat-icon>
+                    {{ getResourceTypeLabel(resource.type) }}
+                  </p>
+                  
+                  @if (resource.capacity) {
+                    <p class="resource-detail">
+                      <mat-icon>people</mat-icon>
+                      До {{ resource.capacity }} человек
+                    </p>
+                  }
+                  
+                  @if (resource.location) {
+                    <p class="resource-detail">
+                      <mat-icon>place</mat-icon>
+                      {{ resource.location }}
+                    </p>
+                  }
+                  
+                  @if (resource.description) {
+                    <p class="resource-description">{{ resource.description }}</p>
+                  }
+                </div>
+              </div>
+            }
+          </div>
+          
+          @if (bookingForm.get('resourceId')?.hasError('required') && bookingForm.get('resourceId')?.touched) {
+            <div class="form-error">
+              <mat-icon>error</mat-icon>
+              <span>Выберите ресурс для бронирования</span>
+            </div>
+          }
+          
+          @if (bookingForm.get('resourceId')?.value) {
+            <div class="selected-resource-info">
+              <mat-icon>check_circle</mat-icon>
+              <span>Выбран: {{ getSelectedResourceName() }}</span>
+            </div>
+          }
+        </div>
+        
+        <!-- НАЗВАНИЕ ВСТРЕЧИ -->
+        <div class="form-row">
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Название встречи *</mat-label>
+            <input matInput formControlName="title" placeholder="Например: 'Совещание отдела разработки'">
+            @if (bookingForm.get('title')?.hasError('required')) {
+              <mat-error>Введите название встречи</mat-error>
+            }
+          </mat-form-field>
+        </div>
+        
+        <!-- ДАТА И ВРЕМЯ -->
+        <div class="form-row">
+          <div class="datetime-group">
+            <mat-form-field appearance="outline">
+              <mat-label>Дата *</mat-label>
+              <input matInput [matDatepicker]="picker" formControlName="date" [min]="minDate">
+              <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+              <mat-datepicker #picker></mat-datepicker>
+            </mat-form-field>
+            
+            <mat-form-field appearance="outline">
+              <mat-label>Время начала *</mat-label>
+              <input matInput type="time" formControlName="startTime" [min]="getMinTime()">
+            </mat-form-field>
+            
+            <mat-form-field appearance="outline">
+              <mat-label>Время окончания *</mat-label>
+              <input matInput type="time" formControlName="endTime">
+            </mat-form-field>
+          </div>
+        </div>
+        
+        <!-- ОШИБКИ ВРЕМЕНИ -->
+        @if (bookingForm.errors) {
+          <div class="form-errors">
+            @if (bookingForm.hasError('timeOrderInvalid')) {
+              <mat-error>Время окончания должно быть позже времени начала</mat-error>
+            }
+            @if (bookingForm.hasError('maxDurationExceeded')) {
+              <mat-error>Максимальная длительность - 8 часов</mat-error>
+            }
+            @if (bookingForm.hasError('resourceNotAvailable')) {
+              <mat-error>Ресурс уже забронирован на это время</mat-error>
+            }
+          </div>
+        }
+        
+        <!-- ПРОВЕРКА ДОСТУПНОСТИ -->
+        @if (bookingForm.pending) {
+          <div class="availability-check">
+            <mat-spinner diameter="20"></mat-spinner>
+            <span>Проверяем доступность ресурса...</span>
+          </div>
+        }
+        
+        <!-- ОПИСАНИЕ -->
+        <div class="form-row">
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Описание встречи (необязательно)</mat-label>
+            <textarea matInput formControlName="description" rows="3" 
+                     placeholder="Детали встречи, участники, необходимые материалы..."></textarea>
+          </mat-form-field>
+        </div>
+        
+        <!-- ИМЯ ПОЛЬЗОВАТЕЛЯ -->
+        <div class="form-row">
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Ваше имя *</mat-label>
+            <input matInput formControlName="userName" placeholder="Имя и фамилия">
+            @if (bookingForm.get('userName')?.hasError('required')) {
+              <mat-error>Введите ваше имя</mat-error>
+            }
+          </mat-form-field>
+        </div>
+        
+        <!-- КНОПКИ -->
+        <div class="form-actions">
+          <button mat-button type="button" (click)="onCancel()" color="basic">
+            Отмена
+          </button>
+          <button mat-raised-button 
+                  color="primary" 
+                  type="submit"
+                  [disabled]="bookingForm.invalid || isSubmitting || resources.length === 0">
+            @if (isSubmitting) {
+              <mat-icon class="spin">autorenew</mat-icon>
+              Сохранение...
+            } @else {
+              {{ isEditMode ? 'Обновить бронирование' : 'Забронировать' }}
+            }
+          </button>
+        </div>
+      </form>
+    </mat-card-content>
+  </mat-card>
+</div>

@@ -1,0 +1,67 @@
+/* Глобальные стили */
+html, body {
+  height: 100%;
+  margin: 0;
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.spacer {
+  flex: 1 1 auto;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.mt-20 {
+  margin-top: 20px;
+}
+
+.mb-20 {
+  margin-bottom: 20px;
+}
+
+.p-20 {
+  padding: 20px;
+}
+
+/* Кастомные стили для angular-calendar */
+.cal-today {
+  background-color: #e3f2fd !important;
+}
+
+.cal-event {
+  border-radius: 4px;
+  border: none !important;
+}
+
+/* Утилиты */
+.hidden {
+  display: none !important;
+}
+
+.visible {
+  display: block !important;
+}
+
+.full-width {
+  width: 100%;
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+  .mobile-hidden {
+    display: none !important;
+  }
+  
+  .mobile-full-width {
+    width: 100% !important;
+  }
+}
+
+/* Material тема */
+@import "@angular/material/prebuilt-themes/indigo-pink.css";
